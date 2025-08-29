@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panda</title>
+  </head>
+  <body>
+    <button class="btn">happy</button>
+    <button class="btn">sad</button>
+    <button class="btn">think</button>
+    <button class="btn">wow</button>
+    <img id="img" src="./images/happy.png" alt="Happy Img" />
+    <script>
+      const elImg = document.getElementById("img");
+      document.querySelectorAll(".btn").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          elImg.src = `./images/${e.target.innerText}.png`;
+        });
+      });
+    </script>
+  </body>
+</html>
