@@ -4,18 +4,55 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Panda</title>
+
+    <style>
+      body {
+        padding: 50px;
+      }
+      .container {
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .btns {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+      }
+
+      .btn.active {
+        border: 1px solid blue;
+        background-color: blue;
+        color: white;
+      }
+    </style>
   </head>
   <body>
-    <button class="btn">happy</button>
-    <button class="btn">sad</button>
-    <button class="btn">think</button>
-    <button class="btn">wow</button>
-    <img id="img" src="./images/happy.png" alt="Happy Img" />
+    <div class="container">
+      <div class="btns">
+        <button class="btn">happy</button>
+        <button class="btn">sad</button>
+        <button class="btn">think</button>
+        <button class="btn">wow</button>
+      </div>
+      <img
+        id="img"
+        src="./images/happy.png"
+        width="400"
+        height="400"
+        alt="Happy Img"
+      />
+    </div>
     <script>
       const elImg = document.getElementById("img");
       document.querySelectorAll(".btn").forEach((el) => {
         el.addEventListener("click", (e) => {
           elImg.src = `./images/${e.target.innerText}.png`;
+          el.classList.add("active");
         });
       });
     </script>
